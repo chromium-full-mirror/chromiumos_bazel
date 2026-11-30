@@ -1283,7 +1283,6 @@ PACKAGE_TO_CORE_COUNT = {
     "media-sound/cras_rust": {TARGET: 8},
     "media-sound/cros_alsa": {TARGET: 4},
     "media-sound/cros_alsa_derive": {TARGET: 2},
-    "media-sound/ffmpeg": {TARGET: 2},
     "media-sound/gsm": {TARGET: 2},
     "media-sound/liblc3": {TARGET: 2},
     "media-sound/nc-ap-dlc": {TARGET: 2},
