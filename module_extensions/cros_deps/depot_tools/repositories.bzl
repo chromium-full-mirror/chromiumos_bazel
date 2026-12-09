@@ -54,6 +54,6 @@ def depot_tools_repository():
     _depot_tools_repository(
         name = "depot_tools",
         remote = "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        commit = "08f34739d842dbef086f2a4459bd29d29c0dfd4e",
+        commit = "a3d64b95060cc249bf65843c0fc9693a0f267bf5",
         build_file = "@//bazel/module_extensions/cros_deps:depot_tools/BUILD.depot_tools-template",
     )
