@@ -87,18 +87,46 @@ cargo_workspace_toml(
     workspace = ":cargo_workspace",
 )
 
+# `generate_workspace_lock` runs `cargo update --offline --workspace`, which
+# requires a local `$CARGO_HOME/registry/index/` cache not present on offline
+# CI bots. Tag it `manual` and `no-remote` so CI skips it and local runs do not
+# upload host-dependent outputs to RBE.
 cargo_workspace_lock(
     name = "cargo_lock",
     testonly = True,
     manifest = ":cargo_toml",
+    tags = [
+        "manual",
+        "no-remote",
+    ],
     workspace = ":cargo_workspace",
+)
+
+write_source_files(
+    name = "generate_cargo_toml",
+    testonly = True,
+    files = {
+        "Cargo.toml": ":cargo_toml",
+    },
+    suggested_update_target = ":generate_cargo_files",
+)
+
+write_source_files(
+    name = "generate_cargo_lock",
+    testonly = True,
+    diff_test = False,
+    files = {
+        "Cargo.lock": ":cargo_lock",
+    },
+    tags = ["manual"],
 )
 
 write_source_files(
     name = "generate_cargo_files",
     testonly = True,
-    files = {
-        "Cargo.lock": ":cargo_lock",
-        "Cargo.toml": ":cargo_toml",
-    },
+    additional_update_targets = [
+        ":generate_cargo_toml",
+        ":generate_cargo_lock",
+    ],
+    tags = ["manual"],
 )
