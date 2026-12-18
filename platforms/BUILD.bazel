@@ -38,7 +38,7 @@ constraint_setting(name = "rbe_core_count")
         constraint_values = [":rbe_%s_cores" % core_count],
         exec_properties = {
             "OSFamily": "Linux",
-            "container-image": "docker://us-central1-docker.pkg.dev/kokoro-container-bakery/chromeos-rbe/ubuntu2204@sha256:9e71a6cb11811602c36a995decf3dd4f5233a37c599e46b20e49c85ab6cf202d",
+            "container-image": "docker://us-central1-docker.pkg.dev/kokoro-container-bakery/chromeos-rbe/ubuntu2204@sha256:4332da84fc842ab10020c78cb9f65cb5d07efc2bfb29c15c585f8578400d3839",
             "dockerPrivileged": "true",
             "label:core_count": str(core_count),
             "label:orchestrator": "bazel",
