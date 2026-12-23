@@ -5,8 +5,8 @@
 def cros_sdk_repositories(http_file):
     http_file(
         name = "cros-sdk",
-        sha256 = "c6d54fec3183e079222ca89438435c37c30f98f23544543bfa5b92067ec9ba1a",
-        urls = ["https://storage.googleapis.com/chromiumos-sdk/cros-sdk-2026.11.04.88531.tar.zst"],
+        sha256 = "02a5870a5a8a494a556011b7cb829c84ed69cf8b8186b65fd1b26ea185af883c",
+        urls = ["https://storage.googleapis.com/chromiumos-sdk/cros-sdk-2026.12.16.89482.tar.zst"],
         downloaded_file_path = "sdk.tar.zst",
     )
 
